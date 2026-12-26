@@ -1,0 +1,281 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Thème clair seulement : les variantes sombres de shadcn/ui ne s'activent jamais. */
+@custom-variant dark (&:is(.dark *));
+
+/* Variables attendues par shadcn/ui, réglées sur la palette de DESIGN.md. */
+:root {
+  --radius: 6px;
+  --background: #ffffff;
+  --foreground: #003d3d;
+  --card: #ffffff;
+  --card-foreground: #003d3d;
+  --popover: #ffffff;
+  --popover-foreground: #003d3d;
+  --primary: #00f872;
+  --primary-foreground: #003d3d;
+  --secondary: #f8f4f1;
+  --secondary-foreground: #003d3d;
+  --muted: #f8f4f1;
+  --muted-foreground: #666666;
+  --accent: #f8f4f1;
+  --accent-foreground: #003d3d;
+  --destructive: #c11111;
+  --border: #e5e5e5;
+  --input: #b3ded7;
+  --ring: #003d3d;
+  /* Panneau de navigation : vert profond, texte blanc ; survol et page ouverte en vert éclairci (blanc à 12 %). */
+  --sidebar: #05535d;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #00f872;
+  --sidebar-primary-foreground: #003d3d;
+  --sidebar-accent: #236870;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #236870;
+  --sidebar-ring: #00f872;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Palette de DESIGN.md. Aucune couleur ne doit être écrite ailleurs. */
+@theme {
+  /* Fond de page, cartes, champs, barres : tout part du blanc. */
+  --color-surface: #ffffff;
+  /* Beige : l'encart posé dans une carte, le survol d'une ligne, la piste d'un état vide. */
+  --color-canvas: #f8f4f1;
+  /* Filets et pistes vides ; bord des champs, en vert sauge. */
+  --color-hairline: #e5e5e5;
+  --color-line: #b3ded7;
+  /* Texte : vert forêt pour tout ce qui se lit, vert bouteille en second, gris pour les précisions, gris pâle jamais pour un texte à lire. */
+  --color-ink: #003d3d;
+  --color-coal: #0f5757;
+  --color-stone: #666666;
+  --color-ash: #adadad;
+  /* Le seul accent : le vert vif des actions principales et des compteurs. Il porte toujours un texte vert forêt, jamais blanc. */
+  --color-brand: #00f872;
+  /* Vert soutenu : survol d'une action, et repères fins posés sur le blanc (point du jour, jauge, courbe), que le vert vif ne détache pas assez. */
+  --color-brand-deep: #00bd57;
+  /* Liens et mentions actives : même famille que le texte, distingués par la graisse. */
+  --color-link: #0f5757;
+  /* Vert d'eau très pâle : ligne active du menu, colonne du jour. */
+  --color-wash: #dafbf2;
+  /* Vert profond des surfaces sombres : le panneau de navigation (--sidebar) et l'en-tête chiffré de l'accueil. */
+  --color-night: #05535d;
+  /* Repères de données, jamais un bouton ni un aplat de structure : absence (saumon), soleil et attente (jaune), information (bleu). */
+  --color-salmon: #ffa37b;
+  --color-yellow: #f3c628;
+  --color-blue: #358ddd;
+  --color-teal: #2a9a9a;
+  /* Graphiques : travaillé et absences. Paire vérifiée pour rester distincte en vision daltonienne (le vert vif et le saumon de base ne le sont pas). */
+  --color-plot-work: #0a7a5e;
+  --color-plot-leave: #f79468;
+  /* Teintes d'état : en attente (jaune pâle), validé (vert pâle), refus (rouge pâle). */
+  --color-cream: #fdf5d8;
+  --color-mint: #c9ffd9;
+  --color-rose: #f9e7e7;
+  --color-danger: #c11111;
+  /* Écran de connexion seulement : champs gris très pâle, et vert jade du bouton, le seul à porter un texte blanc. */
+  --color-field: #f7f7f7;
+  --color-jade: #35c0a2;
+  --color-jade-deep: #2aa98e;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Une seule famille : Manrope, titres compris. */
+  --font-display: var(--font-manrope), system-ui, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 26px;
+  --text-xl: 22px;
+  --text-xl--line-height: 30px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 34px;
+  --text-3xl--line-height: 42px;
+  --text-4xl: 52px;
+  --text-4xl--line-height: 60px;
+  --text-5xl: 64px;
+  --text-5xl--line-height: 64px;
+
+  --radius-*: initial;
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-4xl: 9999px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+  --shadow-ring: inset 0 0 0 1px var(--color-hairline);
+  --shadow-ring-strong: inset 0 0 0 1px var(--color-line);
+  /* Ombres teintées de vert plutôt que noires. Niveau 1 : une carte sur le blanc. Niveau 2 : menus. Niveau 3 : fenêtres et messages. */
+  --shadow-sm: 0 1.268px 9.843px rgb(20 26 31 / 0.05);
+  --shadow-md: 0 0 0 1px var(--color-hairline), 0 1.268px 9.843px rgb(20 26 31 / 0.05), 0 6px 20px rgb(0 61 61 / 0.07);
+  --shadow-lg: 0 0 0 1px var(--color-hairline), 0 2px 6px rgb(0 61 61 / 0.04), 0 10px 24px rgb(0 61 61 / 0.08), 0 24px 56px rgb(0 61 61 / 0.1);
+}
+
+@layer base {
+  html {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 24px;
+    font-feature-settings: "lnum", "locl";
+    min-height: 100dvh;
+  }
+  *, ::before, ::after { border-color: var(--border); }
+  /* Titres : demi-gras partout, d'autant plus serrés qu'ils sont grands. */
+  h1, h2, h3 {
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  h2 { letter-spacing: -0.02em; }
+  h3 { letter-spacing: normal; }
+  button:not(:disabled), [role="button"], label[for], summary, select { cursor: pointer; }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  /* Sur la bande de nuit, le contour passe au vert vif. */
+  .bg-night :focus-visible, [data-slot="sidebar"] :focus-visible { outline-color: var(--color-brand); }
+  input[type="number"] { appearance: textfield; }
+  input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0; }
+  ::selection { background: color-mix(in srgb, var(--color-brand) 35%, transparent); }
+  a { text-underline-offset: 3px; }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Carte : blanche sur le blanc, détachée par un filet et une ombre à peine visible. */
+@utility card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-ring), var(--shadow-sm);
+}
+
+/* Chiffre ou nom mis en avant : le demi-gras serré des titres. */
+@utility figure {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+/* Mouvement d'arrivée : une case se remplit par le bas, un nombre se déroule. Le contenu final est déjà dans la page. */
+@property --count { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@keyframes fill-up { from { transform: scaleY(0); } }
+@keyframes count { from { --count: 0; } }
+@utility fill-up {
+  transform-origin: bottom;
+  animation: fill-up 0.6s cubic-bezier(0.22, 0.8, 0.2, 1) backwards;
+}
+@utility count {
+  counter-reset: count var(--count);
+  animation: count 0.4s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  &::before { content: counter(count); }
+}
+
+/* Jour non travaillé : hachure discrète, lisible sans la couleur. */
+@utility hatch {
+  background-image: repeating-linear-gradient(135deg, transparent 0 4px, rgb(0 61 61 / 0.1) 4px 5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Écrans de connexion, sur toute la fenêtre. « --u » vaut un pixel de leur maquette, haute de 643 :
+ * les tailles s'expriment dans cette unité et suivent la hauteur de la fenêtre, bornées pour rester lisibles.
+ * Hors couche : ces règles priment sur les utilitaires des champs et des boutons du kit.
+ */
+.auth {
+  --h: clamp(38rem, 100dvh, 76rem);
+  --u: calc(var(--h) / 643);
+  --auth-field: clamp(0.875rem, 14 * var(--u), 1.5rem);
+  --auth-block: clamp(1.25rem, 25 * var(--u), 2.75rem);
+  /* Hauteur d'un champ et du bouton : 44 px au moins sous le doigt, un peu moins à la souris. */
+  --auth-input: clamp(2.75rem, 24 * var(--u), 3rem);
+  --auth-button: clamp(2.875rem, 27.5 * var(--u), 3.25rem);
+}
+@media (min-width: 64rem) {
+  .auth {
+    --auth-input: clamp(2.5rem, 24 * var(--u), 3rem);
+    --auth-button: clamp(2.75rem, 27.5 * var(--u), 3.25rem);
+  }
+}
+.auth [data-slot="field-label"] {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--color-stone);
+}
+.auth [data-slot="input"] {
+  height: var(--auth-input);
+  border-color: transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-field);
+  padding-inline: 1rem;
+}
+.auth [data-slot="input"]::placeholder { color: var(--color-stone); }
+.auth [data-slot="input"]:hover { border-color: var(--color-hairline); }
+.auth [data-slot="input"]:focus-visible { border-color: var(--color-ink); background: var(--color-surface); }
+.auth [data-slot="input"][aria-invalid="true"] { border-color: var(--destructive); }
+.auth [data-slot="button"][data-variant="default"] {
+  height: var(--auth-button);
+  border-radius: clamp(8px, 6 * var(--u), 12px);
+  background: var(--color-jade);
+  color: var(--color-surface);
+  font-size: 16px;
+}
+.auth [data-slot="button"][data-variant="default"]:hover:not(:disabled) { background: var(--color-jade-deep); }

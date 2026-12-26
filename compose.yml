@@ -1,0 +1,58 @@
+# Production. Réglages dans .env (modèle : .env.example).
+name: cra-manager
+services:
+  app:
+    build: .
+    image: cra-manager
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      APP_URL: ${APP_URL:?à renseigner}
+      AUTH_SECRET: ${AUTH_SECRET:?à renseigner}
+      DATABASE_URL: postgres://cra:${POSTGRES_PASSWORD:?à renseigner}@db:5432/cra
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cra
+      POSTGRES_DB: cra
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?à renseigner}
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cra"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  # Sauvegarde chaque nuit, conservée 30 jours.
+  sauvegarde:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGUSER: cra
+      PGDATABASE: cra
+      PGPASSWORD: ${POSTGRES_PASSWORD:?à renseigner}
+      TZ: Europe/Paris
+    volumes: ["./sauvegardes:/sauvegardes", "./docker:/outils:ro"]
+    command: ["sh", "/outils/sauvegarde.sh"]
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      # En alerte si la dernière sauvegarde a plus de 26 heures.
+      test: ["CMD-SHELL", "find /sauvegardes -name 'cra-*.dump' -mmin -1560 | grep -q ."]
+      interval: 10m
+      start_period: 5m
+  # HTTPS automatique.
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAINE: ${DOMAINE:?à renseigner}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes: ["./docker/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
+    depends_on: [app]
+volumes:
+  db:
+  caddy:

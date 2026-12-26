@@ -1,0 +1,21 @@
+# Services de développement : base de données et boîte e-mail factice.
+name: cra-manager-dev
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: cra
+      POSTGRES_PASSWORD: cra
+      POSTGRES_DB: cra
+    ports: ["127.0.0.1:5441:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cra"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  courrier:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:1031:1025", "127.0.0.1:8031:8025"]
+volumes:
+  db:

@@ -1,0 +1,7 @@
+{$DOMAINE} {
+	encode zstd gzip
+	reverse_proxy app:3000 {
+		# Adresse réelle du visiteur : conservée avec la signature du CRA. Le client ne peut pas l'imposer.
+		header_up X-Real-IP {remote_host}
+	}
+}

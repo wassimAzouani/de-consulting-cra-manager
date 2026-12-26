@@ -1,0 +1,4 @@
+# Lus par Linux dans les conteneurs : toujours des fins de ligne Unix, même récupérés sur Windows.
+*.sh text eol=lf
+Dockerfile text eol=lf
+docker/Caddyfile text eol=lf
